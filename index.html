@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className+=' js';</script>
+<script>
+/* Luport: framed -> the start page brings the navigation, so hide the own one (class "embedded");
+   opened directly -> open this page in the start page viewer (<origin>/#cerebro) */
+(function(){var d=document.documentElement;if(window.self!==window.top){d.className+=' embedded';return;}
+var q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)try{localStorage.setItem('luport-lang',q[1]);}catch(e){}
+if(/^https?:$/.test(location.protocol))location.replace(location.origin+'/#cerebro');})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cerebro — erklärt / explained</title>
 <meta name="description" content="Cerebro — a self-loading shared memory for Claude. Two hooks, plain Markdown, no retrieval engine. Plain-language explainer (DE/EN).">
@@ -109,7 +116,7 @@ td:first-child{color:#e9f1ed;font-weight:700}
 <header>
   <div class="wrap">
     <div class="topbar reveal">
-      <a class="brand" href="https://ai.luport.de/" target="_top"><span class="dot"></span> Luport AI / Cerebro</a>
+      <a class="brand" href="https://luport.de/" target="_top"><span class="dot"></span> Luport</a>
       <div class="right">
       </div>
     </div>
@@ -393,6 +400,8 @@ td:first-child{color:#e9f1ed;font-weight:700}
 function setLang(l){
   document.documentElement.lang=l;
 }
+/* same key as the start page (same origin): start in the chosen language, no flash */
+try{var _l=localStorage.getItem('luport-lang');if(_l==='de'||_l==='en')setLang(_l);}catch(e){}
 window.addEventListener('message',function(e){
   if(e.data&&e.data.type==='luport:lang')setLang(e.data.lang);
 });
